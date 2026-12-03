@@ -1,0 +1,13 @@
+{
+  "name": "جرد نهاية السنة",
+  "short_name": "الجرد",
+  "description": "تطبيق جرد الأصناف والكميات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#176b45",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
