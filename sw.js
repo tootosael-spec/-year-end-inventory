@@ -1,0 +1,6 @@
+const CACHE='year-end-inventory-v1';
+const CORE=['./','./index.html','./manifest.json','./icon.svg'];
+const XLSX='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(CORE);try{const r=await fetch(XLSX);if(r.ok)await c.put(XLSX,r)}catch(e){}await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const u=new URL(req.url);if(u.origin===location.origin){event.respondWith((async()=>{const cached=await caches.match(req);if(cached)return cached;try{const fresh=await fetch(req);if(fresh.ok){const c=await caches.open(CACHE);c.put(req,fresh.clone())}return fresh}catch(e){return caches.match('./index.html')}})())}else if(req.url===XLSX){event.respondWith((async()=>(await caches.match(XLSX))||fetch(req))())}});
